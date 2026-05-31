@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://possumpatrol.local/schemas/command_center.schema.json",
+  "title": "Command Center Snapshot",
+  "type": "object",
+  "required": ["generated_at", "summary_metrics", "queues", "emails", "followups", "assumptions"],
+  "properties": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "summary_metrics": {
+      "type": "object",
+      "required": ["total_emails", "emergency_count", "quote_request_count", "spam_count", "avg_priority_score"],
+      "properties": {
+        "total_emails": { "type": "integer", "minimum": 0 },
+        "emergency_count": { "type": "integer", "minimum": 0 },
+        "quote_request_count": { "type": "integer", "minimum": 0 },
+        "spam_count": { "type": "integer", "minimum": 0 },
+        "avg_priority_score": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "queues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["queue", "label", "count"],
+        "properties": {
+          "queue": { "type": "string" },
+          "label": { "type": "string" },
+          "count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "emails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from_name",
+          "subject",
+          "received_at",
+          "intent_label",
+          "priority_score",
+          "queue",
+          "legacy_queue",
+          "policy_decision",
+          "followup_risk",
+          "intent_confidence",
+          "score_factors",
+          "thread_signals",
+          "sla_due_at",
+          "human_review_required",
+          "vip_tier",
+          "blocklist_flag",
+          "relationship_signal",
+          "next_best_action"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "from_name": { "type": "string" },
+          "from_email": { "type": "string" },
+          "subject": { "type": "string" },
+          "body": { "type": "string" },
+          "received_at": { "type": "string", "format": "date-time" },
+          "intent_label": { "type": "string" },
+          "intent_display": { "type": "string" },
+          "urgency_level": { "type": "string", "enum": ["high", "medium", "low"] },
+          "priority_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "queue": { "type": "string" },
+          "legacy_queue": { "type": "string" },
+          "policy_decision": { "type": "string" },
+          "followup_risk": { "type": "string", "enum": ["low", "medium", "high"] },
+          "intent_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "score_factors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["factor", "points", "detail"],
+              "properties": {
+                "factor": { "type": "string" },
+                "points": { "type": "integer" },
+                "detail": { "type": "string" }
+              }
+            }
+          },
+          "thread_signals": {
+            "type": "object",
+            "required": [
+              "thread_depth",
+              "followup_phrase_hits",
+              "dissatisfaction_phrase_hits",
+              "explicit_unanswered",
+              "repeat_followup",
+              "prior_appointment_signal",
+              "ordinal_followup_count"
+            ],
+            "properties": {
+              "thread_depth": { "type": "integer", "minimum": 0 },
+              "followup_phrase_hits": { "type": "array", "items": { "type": "string" } },
+              "dissatisfaction_phrase_hits": { "type": "array", "items": { "type": "string" } },
+              "explicit_unanswered": { "type": "boolean" },
+              "repeat_followup": { "type": "boolean" },
+              "prior_appointment_signal": { "type": "boolean" },
+              "ordinal_followup_count": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "sla_due_at": { "type": "string", "format": "date-time" },
+          "quote_band": {
+            "type": "object",
+            "required": ["service", "min_usd", "max_usd"],
+            "properties": {
+              "service": { "type": ["string", "null"] },
+              "min_usd": { "type": ["integer", "null"] },
+              "max_usd": { "type": ["integer", "null"] }
+            }
+          },
+          "client_status": { "type": "string", "enum": ["existing_client", "former_client", "new_prospect"] },
+          "request_type": { "type": "string", "enum": ["existing_client_request", "new_proposal", "other"] },
+          "prospect_fit_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "is_ap": { "type": "boolean" },
+          "ap_type": { "type": ["string", "null"] },
+          "amount_due": { "type": ["number", "null"] },
+          "days_overdue": { "type": ["integer", "null"] },
+          "due_date": { "type": ["string", "null"], "format": "date-time" },
+          "ap_urgency": { "type": ["string", "null"], "enum": ["overdue", "past_due", "due_soon", "current", null] },
+          "human_review_required": { "type": "boolean" },
+          "vip_tier": { "type": "string" },
+          "blocklist_flag": { "type": "boolean" },
+          "relationship_signal": { "type": "string" },
+          "next_best_action": { "type": "string" }
+        }
+      }
+    },
+    "followups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["email_id", "hours_overdue", "reason"],
+        "properties": {
+          "email_id": { "type": "string" },
+          "hours_overdue": { "type": "number", "minimum": 0 },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "assumptions": { "type": "object" }
+  }
+}
