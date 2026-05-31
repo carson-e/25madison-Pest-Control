@@ -1045,11 +1045,11 @@ def generate_command_center(data_dir: Path, output_path: Path) -> dict[str, Any]
                 "blocklist_flag": blocklist,
                 "relationship_signal": signal,
                 "next_best_action": (
-                    "[Call immediately and dispatch]"
+                    "Call immediately and dispatch"
                     if queue == "handle_now"
-                    else "[Send same-day quote response]"
+                    else "Send same-day quote response"
                     if queue == "today"
-                    else "[Draft response and schedule]"
+                    else "Draft response and schedule"
                 ),
                 "customer": {
                     "known_customer": customer is not None,

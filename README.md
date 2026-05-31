@@ -29,20 +29,43 @@ Queue thresholds:
 
 ## Quick Start
 
-### Generate snapshot
+Two processes run in parallel: the trigger server (handles Refresh button calls from the UI) and the Vite dev server (serves the frontend).
+
+### 1. Install frontend dependencies (first time only)
+
+```bash
+cd /home/carsone/projects/25madison/pestcontrol/frontend
+npm install
+```
+
+### 2. Generate the initial snapshot
 
 ```bash
 cd /home/carsone/projects/25madison/pestcontrol
 python3 processor/generate_command_center.py
 ```
 
-### Run frontend
+This writes `output/command_center.json` and `frontend/public/command_center.json`.
+
+### 3. Start the trigger server (terminal 1)
+
+```bash
+cd /home/carsone/projects/25madison/pestcontrol
+python3 processor/trigger_server.py
+```
+
+Listens on `http://127.0.0.1:5174`. The Vite dev server proxies `/api/*` requests here.
+
+> **Important:** If you edit `generate_command_center.py`, restart this server — it imports the pipeline module at startup and caches it for the lifetime of the process.
+
+### 4. Start the frontend (terminal 2)
 
 ```bash
 cd /home/carsone/projects/25madison/pestcontrol/frontend
-npm install
 npm run dev
 ```
+
+Open `http://localhost:5173`. Click **Refresh** in the UI to re-run the pipeline and reload the snapshot.
 
 ### Build frontend
 
